@@ -23,6 +23,10 @@ let
         # keep it short enough to fit below it instead of covering it.
         views.cmdline_popupmenu = {
           size.max_height = 8;
+          # The scrollbar neither follows the selection nor resizes when the
+          # menu shrinks: https://github.com/folke/noice.nvim/issues/1119,
+          # https://github.com/folke/noice.nvim/issues/1243 (fix: PR #1245).
+          scrollbar = false;
           border = {
             style = "rounded";
             padding = [
