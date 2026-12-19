@@ -11,10 +11,10 @@ let
           "cmp.entry.get_documentation" = true;
         };
 
-        # No command_palette preset: it pins the cmdline popup to row 3.
-        # noice's default centres it and anchors the popupmenu below it.
+        # No command_palette preset (pins the cmdline popup to row 3) and no
+        # bottom_search (moves / and ? to the bottom): noice's default centres
+        # the popup for : / ? and anchors the popupmenu below it.
         presets = {
-          bottom_search = true; # classic bottom cmdline for search
           long_message_to_split = true; # long messages go to a split
           lsp_doc_border = true; # border on hover docs and signature help
         };
