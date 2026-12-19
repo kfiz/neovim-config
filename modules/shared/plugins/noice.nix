@@ -11,12 +11,49 @@ let
           "cmp.entry.get_documentation" = true;
         };
 
+        # No command_palette preset: it pins the cmdline popup to row 3.
+        # noice's default centres it and anchors the popupmenu below it.
         presets = {
           bottom_search = true; # classic bottom cmdline for search
-          command_palette = true; # cmdline and popupmenu together
           long_message_to_split = true; # long messages go to a split
           lsp_doc_border = true; # border on hover docs and signature help
         };
+
+        # The completion menu is anchored under the centred cmdline popup;
+        # keep it short enough to fit below it instead of covering it.
+        views.cmdline_popupmenu = {
+          size.max_height = 8;
+          border = {
+            style = "rounded";
+            padding = [
+              0
+              1
+            ];
+          };
+        };
+
+        # Show :! output. noice has no route for the shell_* message kinds
+        # Neovim 0.11+ emits, so it is dropped. Remove once upstream merges
+        # https://github.com/folke/noice.nvim/pull/1098
+        # (issue https://github.com/folke/noice.nvim/issues/1239).
+        routes = [
+          {
+            filter = {
+              event = "msg_show";
+              kind = [
+                "shell_out"
+                "shell_err"
+                "shell_ret"
+              ];
+            };
+            view = "messages";
+            opts = {
+              replace = true;
+              merge = true;
+              title = "Messages";
+            };
+          }
+        ];
       };
     };
   };
